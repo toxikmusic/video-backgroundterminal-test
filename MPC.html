@@ -1,0 +1,299 @@
+<!DOCTYPE HTML>
+<html>
+  <!-- META INFO -->
+  <meta name="Javascript MPC">
+  <meta content="HTML/Javascript/CSS">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+
+ <head>
+   <!-- Libraries / Frameworks -->
+   <script src="https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.min.js" preload defer></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/html-midi-player/1.5.0/midi-player.min.js"></script>
+   <script type='text/javascript' src='https://www.midijs.net/lib/midi.js'></script>
+   
+   <!-- //inline js code// -->
+     
+    <!-- button trigger functions -->
+   <script>
+     var sounds = [];
+     
+document.addEventListener('DOMContentLoaded', function() {
+       var volumeControl = document.getElementById('volume-control');
+       // Load and store the audio sources using Howler.js
+       for (var i = 1; i <= 9; i++) {
+         var sound = new Howl({
+           src: [`https://audio.toxikmusic.com/audio/trap/btn${i}.wav`],
+           volume: 0.5, // Set the initial volume for each audio file
+         });
+         sounds.push(sound);
+       }
+       // Update the volume of all sounds when the volume control changes
+       volumeControl.addEventListener('input', function() {
+         var volume = volumeControl.value;
+         console.log('Volume:', volume);
+         sounds.forEach(function(sound) {
+           sound.volume(volume);
+         });
+       });
+     });
+     // Function to play the selected audio
+     function playFunction(audioId) {
+       var audioIndex = parseInt(audioId.replace('audio', ''));
+       if (!isNaN(audioIndex) && audioIndex >= 1 && audioIndex <= sounds.length) {
+         sounds[audioIndex - 1].play();
+       } else {
+         console.error('Invalid audio id:', audioId);
+       }
+     }
+     // Button setup
+
+     document.querySelectorAll('.btn').forEach((button, index) => {
+       button.addEventListener('click', function() {
+         playFunction('audio' + (index + 1));
+       });
+     });
+
+   </script>
+<!-- CSS -->
+
+<style>
+
+  ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #333;
+    position: fixed;
+    top: 0;
+    width: 100%;
+  }
+
+  li {
+    float: left;
+  }
+
+  li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+  }
+
+  li a:hover:not(.active) {
+    background-color: #111;
+  }
+
+  .active {
+    background-color: rgb(200,250,0);
+  }
+
+  
+  #btn1 {
+  height: 100px;
+  width: 100px;
+  background-color: rgba(250,140,0,0.5);
+  box-shadow: 30px;
+  border: 2px solid black;
+  color: gray;
+  }
+  #btn1:active {
+background-color: rgba(250,140,0,1);
+
+    
+  }
+  #btn2 {
+  height: 100px;
+  width: 100px;
+  background-color: rgba(250,0,0,0.5);
+  border: 2px solid black;
+  color: white;
+  }
+  #btn2:active{
+    background-color: rgba(250,0,0,1);
+
+  
+  }
+  #btn3 {
+  height: 100px;
+  width: 100px;
+  background-color: rgba(0,200,200,0.5);
+  color: white;
+  border: 2px solid black;
+  }
+#btn3:active {
+  background-color: rgba(0,200,200,1);
+}
+  #btn4 {
+  height: 100px;
+  width: 100px;
+  background-color: rgba(175,0,200,0.5);
+  border: 2px solid black;
+  color: white;
+  }
+#btn4:active {
+background-color: rgba(175,0,200,1);
+  
+}
+  #btn5 {
+  height: 100px;
+  width: 100px;
+  background-color: rgba(0,250,100,0.5);
+  border: 2px solid black;
+  color: white;
+  }
+#btn5:active {
+background-color: rgba(0,250,100,1);
+
+}
+  #btn6 {
+  height: 100px;
+  width: 100px;
+  background-color: rgba(0,0,250,0.5);
+  border: 2px solid black;
+  color: white;
+  }
+  #btn6:active {
+background-color: rgba(0,0,250,1);
+
+}
+  #btn7 {
+  height: 100px;
+  width: 100px;
+  background-color: rgba(250,140,0,0.5);
+  border: 2px solid black;
+  color: white;
+  }
+  #btn7:active {
+background-color: rgba(250,140,0,1);
+    
+  }
+  #btn8 {
+  height: 100px;
+  width: 100px;
+  background-color: rgba(125,100,250,0.5);
+  border: 2px solid black;
+  color: white;
+  }
+  #btn8:active {
+background-color: rgba(125,100,250,1);
+    
+  }
+  #btn9 {
+  height: 100px;
+  width: 100px;
+  background-color: rgba(250,0,0,0.5);
+  border: 2px solid black;
+  color: white;
+  }
+  #btn9:active {
+background-color: rgba(250,0,0,1);
+    
+  }
+
+  html {
+    position: fixed;
+    display: inline-block;
+  align-content: center;
+  background-color: rgb(211,211,211);
+  color: red;
+  }
+  body {
+  width: 400px;
+  background-color: rgb(128,128,128);
+  text-align: center;
+  position: absolute;
+  top: 20px;
+   border: solid black 13px;
+  }
+
+.volume-slider {
+border: solid black 3px;
+  }
+
+  #volume-value {
+  background-color: rgb(0,30,100);
+      border: black solid 3px;
+      color: white;
+    }
+  </style>
+
+ </head>
+ <body>
+   <!-- html -->
+    <ul>
+      <li><a class="active" href="/MPC.html">trap</a></li>
+      <li><a href="/mpc2.html">lofi</a></li>
+      <li><a href="/mpc3.html">rock</a></li>
+      <li><a href="/mpc4.html">dance</a></li>
+    </ul>
+
+   
+  <p>JS drumpads</p>
+   <br>
+   <div class="volumeSlider">
+     <input type="range" class="volume-control" id="volume-control" min="0" max="1" value="0.5" step="0.1" onchange="showVolumeValue(this.value)">
+     <span id="volume-value">0.5</span>
+   </div>
+   <br>
+   <div class="content">
+   <button class="btn" id="btn1" onclick="playFunction('audio1')">      </button>
+   <audio id="audio1">
+     <source src="https://audio.toxikmusic.com/audio/trap/btn1.wav" type="audio/wav">
+   </audio>
+   <button class="btn" id="btn2" onclick="playFunction('audio2')">      </button>
+   <audio id="audio2">
+     <source src="https://audio.toxikmusic.com/audio/trap/btn2.wav" type="audio/wav">
+   </audio>
+   <button class="btn" id="btn3" onclick="playFunction('audio3')">     </button>
+   <audio id="audio3">
+     <source src="https://audio.toxikmusic.com/audio/trap/btn3.wav" type="audio/wav">
+   </audio>
+   <br>
+   <br>
+   <br>
+   <button class="btn" id="btn4" onclick="playFunction('audio4')">       </button>
+   <audio id="audio4">
+     <source src="https://audio.toxikmusic.com/audio/trap/btn4.wav" type="audio/wav">
+   </audio>
+   <button class="btn" id="btn5" onclick="playFunction('audio5')">    </button>
+   <audio id="audio5">
+     <source src="https://audio.toxikmusic.com/audio/trap/btn5.wav" type="audio/wav">
+   </audio>
+   <button class="btn" id="btn6" onclick="playFunction('audio6')">   </button>
+   <audio id="audio6">
+     <source src="https://audio.toxikmusic.com/audio/trap/btn6.wav" type="audio/wav">
+   </audio>
+   <br>
+   <br>
+   <br>
+   <button class="btn" id="btn7" onclick="playFunction('audio7')">   </button>
+   <audio id="audio7">
+     <source src="https://audio.toxikmusic.com/audio/trap/btn7.wav" type="audio/wav">
+   </audio>
+   <button class="btn" id="btn8" onclick="playFunction('audio8')">   </button>
+   <audio id="audio8">
+     <source src="https://audio.toxikmusic.com/audio/trap/btn8.wav" type="audio/wav">
+   </audio>
+   <button class="btn" id="btn9" onclick="playFunction('audio9')">  </button>
+   <audio id="audio9">
+     <source src="https://audio.toxikmusic.com/audio/trap/btn9.wav" type="audio/wav">
+   </audio>
+   </div>
+   <script>
+   function showVolumeValue(value) {
+     document.getElementById('volume-value').textContent = value;
+   }
+   </script>
+
+ </body>
+    <br>
+<button><a href="/terminalindex.html">Back</a></button>
+  <footer>
+    © 2024 — Shai Lynch
+    open source code — <a href="https://www.apache.org/licenses/LICENSE-2.0.txt">"Apashe 2.0 license"</a>
+  </footer>
+
+</html>

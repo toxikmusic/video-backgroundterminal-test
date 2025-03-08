@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simon Says</title>
+  <style>  color: white;
+}
+#start-button:active {
+  background-color: rgba(0, 250, 0, 1);
+}
+#start-button:hover {
+  cursor: pointer;
+}
+
+#restart-button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: rgba(250, 0, 0, 0.5);
+  border: solid white 2px;
+  color: white;
+}
+#restart-button:active {
+  background-color: rgba(250, 0, 0, 1);
+}
+#restart-button:hover {
+  cursor: pointer;
+}
+.muted-red {
+  background-color: #ff9999;
+}
+.muted-blue {
+  background-color: #9999ff;
+}
+.muted-green {
+  background-color: #99ff99;
+}
+.muted-yellow {
+  background-color: #ffff99;
+}
+
+.bright-red {
+  background-color: #ff0000;
+}
+.bright-blue {
+  background-color: #0000ff;
+}
+.bright-green {
+  background-color: #00ff00;
+}
+.bright-yellow {
+  background-color: #ffff00;
+}
+span {
+  color: black;
+  border: black solid 3px;
+}
+.spanDarkMode {
+  color: white;
+  border: white solid 3px;
+}
+.lightMode {
+  display: none;
+}
+footer {
+  border: solid gray 3px;
+  text-decoration: underline;
+  color: rgba(250, 0, 0, 1);
+}
+</style>
+</head>
+
+<body>
+  <div id="game-container">
+    <div id="block-1" class="block"></div>
+    <div id="block-2" class="block"></div>
+    <div id="block-3" class="block"></div>
+    <div id="block-4" class="block"></div>
+  </div>
+  <span id="round-display">Round: <span id="current-round"></span></span>
+  <button id="start-button">Start</button>
+  <button id="restart-button">Restart</button>
+  <button id="darkMode" class="darkMode" onclick="darkMode();">Dark Mode</button>
+  <button id="lightMode" class="lightMode" onclick="lightMode();">Light Mode</button>
+ <script>  gamePattern.push(randomColor);
+  playPattern();
+}
+
+function restartGame() {
+  gameStarted = false;
+  resetBlocks();
+  clearRoundDisplay();
+  clearInterval(interval);
+}
+let interval;
+function playPattern() {
+  if (!gameStarted) return;
+  let index = 0;
+  interval = setInterval(() => {
+    const color = gamePattern[index];
+    const block = document.getElementById(`block-${colors.indexOf(color) + 1}`);
+    block.classList.add(brightColors[color]);
+    setTimeout(() => {
+      block.classList.remove(brightColors[color]);
+      block.classList.add(mutedColors[color]);
+    }, 500);
+    index++;
+    if (index >= gamePattern.length) {
+      clearInterval(interval);
+    }
+  }, 1000);
+}
+
+function handleBlockClick(color, block) {
+  if (!gameStarted) return;
+
+  playerPattern.push(color);
+  block.classList.add(brightColors[color]);
+
+  setTimeout(() => {
+    block.classList.remove(brightColors[color]);
+    block.classList.add(mutedColors[color]);
+  }, 500);
+
+  const currentIndex = playerPattern.length - 1;
+  if (playerPattern[currentIndex] !== gamePattern[currentIndex]) {
+    restartGame();
+    alert("Game Over!");
+    return;
+  }
+
+  if (playerPattern.length === gamePattern.length) {
+    playerPattern = [];
+    currentRound++;
+    updateRoundDisplay();
+    setTimeout(addColorToPattern, 1000);
+  }
+}
+
+blocks.forEach((block, index) => {
+  const color = colors[index];
+  block.addEventListener("click", () => handleBlockClick(color, block));
+});
+
+startButton.addEventListener("click", startGame);
+restartButton.addEventListener("click", restartGame);
+</script>
+</body>
+<br>
+<footer>open-source project | shai lynch ® 2024 </footer>
+
+</html>

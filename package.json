@@ -1,7 +1,17 @@
 {
   "dependencies": {
+    "@pixi/constants": "^7.4.2",
+    "@pixi/core": "^7.4.2",
+    "@pixi/utils": "^7.4.2",
+    "@talend/dynamic-cdn-webpack-plugin": "^13.1.1",
+    "express": "^4.18.3",
+    "firebase-tools": "^13.4.0",
+    "howler": "^2.2.4",
     "jquery": "^3.7.1",
-    "jquery.terminal": "^2.39.0"
+    "jquery.terminal": "^2.39.0",
+    "npm": "^10.5.0",
+    "npm-run": "^5.0.1",
+    "prismjs": "^1.29.0"
   },
   "name": "arg-test",
   "version": "1.0.0",
@@ -11,5 +21,6 @@
   },
   "author": "toxikmusic",
   "license": "ISC",
+  "devDependencies": {},
   "description": ""
 }

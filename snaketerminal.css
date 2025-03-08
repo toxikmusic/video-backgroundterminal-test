@@ -1,0 +1,10 @@
+html, .terminal {
+  background-color: black;
+  color: white;
+  font-family: 'Courier New', Courier, monospace;
+}
+body {
+  border-color: green;
+  border-width: 2px;
+  border-style: solid;
+  }
