@@ -4,7 +4,7 @@
   <meta name="Javascript MPC">
   <meta content="HTML/Javascript/CSS">
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
+  <meta name="viewport" content="width=device-width, user-scalable=no">
 
  <head>
       <!-- Libraries / Frameworks -->
@@ -24,7 +24,7 @@
           for (var i = 1; i <= 9; i++) {
             var sound = new Howl({
               src: [`https://audio.toxikmusic.com/audio/dance/btn${i}.wav`],
-              volume: 0.5, // Set the initial volume for each audio file
+              volume: 0.5 // Set the initial volume for each audio file
             });
             sounds.push(sound);
           }
