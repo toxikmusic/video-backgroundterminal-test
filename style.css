@@ -1,6 +1,7 @@
  {
   position: absolute;
   background-color: #000000;
+  touch-action: manipulation;
   }
 
 .content {
