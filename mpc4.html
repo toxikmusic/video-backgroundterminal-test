@@ -213,6 +213,27 @@
         border: black solid 3px;
         color: white;
       }
+
+    .mini-grid {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+      margin: 15px 0;
+    }
+
+    .mini-step {
+      width: 40px;
+      height: 40px;
+      background-color: #555;
+      border: 2px solid #333;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .mini-step.active {
+      border-color: #ff0;
+      box-shadow: 0 0 10px #ff0;
+    }
   </style>
 
  </head>
@@ -234,52 +255,203 @@
     </div>
     <br>
     <div class="content">
-    <button class="btn" id="btn1" onclick="playFunction('audio1')">      </button>
+    <button class="btn" id="btn1" onclick="playFunction('audio1'); selectPad(1)">      </button>
     <audio id="audio1">
       <source src="https://audio.toxikmusic.com/audio/dance/btn1.wav" type="audio/wav">
     </audio>
-    <button class="btn" id="btn2" onclick="playFunction('audio2')">      </button>
+    <button class="btn" id="btn2" onclick="playFunction('audio2'); selectPad(2)">      </button>
     <audio id="audio2">
       <source src="https://audio.toxikmusic.com/audio/dance/btn2.wav" type="audio/wav">
     </audio>
-    <button class="btn" id="btn3" onclick="playFunction('audio3')">     </button>
+    <button class="btn" id="btn3" onclick="playFunction('audio3'); selectPad(3)">     </button>
     <audio id="audio3">
       <source src="https://audio.toxikmusic.com/audio/dance/btn3.wav" type="audio/wav">
     </audio>
     <br>
     <br>
     <br>
-    <button class="btn" id="btn4" onclick="playFunction('audio4')">       </button>
+    <button class="btn" id="btn4" onclick="playFunction('audio4'); selectPad(4)">       </button>
     <audio id="audio4">
       <source src="https://audio.toxikmusic.com/audio/dance/btn4.wav" type="audio/wav">
     </audio>
-    <button class="btn" id="btn5" onclick="playFunction('audio5')">    </button>
+    <button class="btn" id="btn5" onclick="playFunction('audio5'); selectPad(5)">    </button>
     <audio id="audio5">
       <source src="https://audio.toxikmusic.com/audio/dance/btn5.wav" type="audio/wav">
     </audio>
-    <button class="btn" id="btn6" onclick="playFunction('audio6')">   </button>
+    <button class="btn" id="btn6" onclick="playFunction('audio6'); selectPad(6)">   </button>
     <audio id="audio6">
       <source src="https://audio.toxikmusic.com/audio/dance/btn6.wav" type="audio/wav">
     </audio>
     <br>
     <br>
     <br>
-    <button class="btn" id="btn7" onclick="playFunction('audio7')">   </button>
+    <button class="btn" id="btn7" onclick="playFunction('audio7'); selectPad(7)">   </button>
     <audio id="audio7">
       <source src="https://audio.toxikmusic.com/audio/dance/btn7.wav" type="audio/wav">
     </audio>
-    <button class="btn" id="btn8" onclick="playFunction('audio8')">   </button>
+    <button class="btn" id="btn8" onclick="playFunction('audio8'); selectPad(8)">   </button>
     <audio id="audio8">
       <source src="https://audio.toxikmusic.com/audio/dance/btn8.wav" type="audio/wav">
     </audio>
-    <button class="btn" id="btn9" onclick="playFunction('audio9')">  </button>
+    <button class="btn" id="btn9" onclick="playFunction('audio9'); selectPad(9)">  </button>
     <audio id="audio9">
       <source src="https://audio.toxikmusic.com/audio/dance/btn9.wav" type="audio/wav">
     </audio>
     </div>
+    <br>
+    <p style="font-size: 12px; margin: 10px 0;">Click a drum pad to select it (yellow border), then click steps below to record</p>
+    
+    <!-- Tempo Control -->
+    <div class="tempo-control" style="margin: 15px 0;">
+      <label for="tempo-slider">Tempo (BPM): </label>
+      <input type="range" id="tempo-slider" min="60" max="200" value="120" step="1" style="width: 150px;">
+      <input type="number" id="tempo-input" min="60" max="200" value="120" style="width: 50px; margin-left: 10px;">
+      <span id="tempo-display">120</span>
+    </div>
+    
+    <button onclick="startSequencer()">Start</button>
+    <button onclick="stopSequencer()">Stop</button>
+    <button onclick="clearSequence()">Clear All</button>
+
+    <!-- Mini Sequencer Display -->
+    <div class="mini-grid">
+      <div class="mini-step" id="mini1" onclick="toggleStep(0)"></div>
+      <div class="mini-step" id="mini2" onclick="toggleStep(1)"></div>
+      <div class="mini-step" id="mini3" onclick="toggleStep(2)"></div>
+      <div class="mini-step" id="mini4" onclick="toggleStep(3)"></div>
+      <div class="mini-step" id="mini5" onclick="toggleStep(4)"></div>
+      <div class="mini-step" id="mini6" onclick="toggleStep(5)"></div>
+      <div class="mini-step" id="mini7" onclick="toggleStep(6)"></div>
+      <div class="mini-step" id="mini8" onclick="toggleStep(7)"></div>
+      <div class="mini-step" id="mini9" onclick="toggleStep(8)"></div>
+    </div>
+
     <script>
+    let isPlaying = false;
+    let currentStep = 0;
+    let sequencerInterval;
+    let currentSound = null;
+    let currentButtonClass = "";
+    let currentTempo = 120;
+    const stepState = Array(9).fill(null);
+
     function showVolumeValue(value) {
       document.getElementById('volume-value').textContent = value;
+    }
+
+    // Tempo control functions
+    document.addEventListener('DOMContentLoaded', function() {
+      const tempoSlider = document.getElementById('tempo-slider');
+      const tempoInput = document.getElementById('tempo-input');
+      const tempoDisplay = document.getElementById('tempo-display');
+
+      // Sync slider and input
+      tempoSlider.addEventListener('input', function() {
+        const tempo = parseInt(this.value);
+        tempoInput.value = tempo;
+        tempoDisplay.textContent = tempo;
+        updateTempo(tempo);
+      });
+
+      tempoInput.addEventListener('input', function() {
+        let tempo = parseInt(this.value);
+        if (tempo < 60) tempo = 60;
+        if (tempo > 200) tempo = 200;
+        this.value = tempo;
+        tempoSlider.value = tempo;
+        tempoDisplay.textContent = tempo;
+        updateTempo(tempo);
+      });
+    });
+
+    function updateTempo(bpm) {
+      currentTempo = bpm;
+      if (isPlaying) {
+        stopSequencer();
+        startSequencer();
+      }
+    }
+
+    function toggleStep(index) {
+      if (stepState[index] && stepState[index].sound === currentSound) {
+        stepState[index] = null;
+      } else {
+        if (currentSound) {
+          stepState[index] = { sound: currentSound, buttonClass: currentButtonClass };
+        }
+      }
+      updateMiniStep(index);
+    }
+
+    function updateMiniStep(index) {
+      const miniStep = document.getElementById(`mini${index + 1}`);
+      if (stepState[index]) {
+        miniStep.style.backgroundColor = stepState[index].buttonClass;
+      } else {
+        miniStep.style.backgroundColor = '#555';
+      }
+    }
+
+    function selectPad(soundIndex) {
+      currentSound = soundIndex;
+      const button = document.getElementById(`btn${soundIndex}`);
+      const computedStyle = window.getComputedStyle(button);
+      currentButtonClass = computedStyle.backgroundColor;
+      
+      document.querySelectorAll('.btn').forEach(btn => btn.style.border = '2px solid black');
+      button.style.border = '3px solid yellow';
+    }
+
+    function startSequencer() {
+      if (isPlaying) return;
+      isPlaying = true;
+      const intervalMs = (60 / currentTempo) * 1000 / 4;
+      sequencerInterval = setInterval(() => {
+        const step = stepState[currentStep];
+        if (step) {
+          playSound(step.sound);
+        }
+        highlightMiniStep(currentStep);
+        currentStep = (currentStep + 1) % stepState.length;
+      }, intervalMs);
+    }
+
+    function stopSequencer() {
+      clearInterval(sequencerInterval);
+      isPlaying = false;
+      clearHighlights();
+    }
+
+    function highlightMiniStep(index) {
+      document.querySelectorAll('.mini-step').forEach((step, i) => {
+        if (i === index) {
+          step.classList.add('active');
+        } else {
+          step.classList.remove('active');
+        }
+      });
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll('.mini-step').forEach(step => {
+        step.classList.remove('active');
+      });
+    }
+
+    function playSound(soundIndex) {
+      if (soundIndex >= 1 && soundIndex <= sounds.length) {
+        sounds[soundIndex - 1].play();
+      }
+    }
+
+    function clearSequence() {
+      stepState.fill(null);
+      for (let i = 0; i < 9; i++) {
+        updateMiniStep(i);
+      }
+      document.querySelectorAll('.btn').forEach(btn => btn.style.border = '2px solid black');
+      currentSound = null;
+      currentButtonClass = "";
     }
     </script>
  </body>
