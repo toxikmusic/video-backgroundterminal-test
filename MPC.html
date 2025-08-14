@@ -219,6 +219,53 @@ border: solid black 3px;
       border: black solid 3px;
       color: white;
     }
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 30px);
+    gap: 5px;
+    margin: 20px 0;
+  }
+  .mini-step {
+    height: 30px;
+    width: 30px;
+    background-color: gray;
+    border: 1px solid black;
+    transition: background-color 0.3s, border-color 0.3s;
+  }
+  .mini-step.active {
+    border: 1px solid yellow;
+  }
+   .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 30px);
+      gap: 5px;
+      margin: 20px auto;
+      width: fit-content;
+    }
+
+    .mini-step {
+      height: 30px !important; /* Force height */
+      width: 30px !important;  /* Force width */
+      min-height: 30px;
+      min-width: 30px;
+      max-height: 30px;
+      max-width: 30px;
+      background-color: gray;
+      border: 1px solid black;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+      padding: 0;
+      margin: 0;
+    }
+
+    .mini-step[class*="btn"] {
+      height: 30px !important;
+      width: 30px !important;
+    }
+
+    .mini-step.active {
+      border: 2px solid yellow;
+    }
   </style>
 
  </head>
@@ -283,10 +330,86 @@ border: solid black 3px;
      <source src="https://audio.toxikmusic.com/audio/trap/btn9.wav" type="audio/wav">
    </audio>
    </div>
+   <br>
+   <button onclick="startSequencer()">Start</button>
+   <button onclick="stopSequencer()">Stop</button>
+
+   <!-- Mini Sequencer Display -->
+   <div class="mini-grid">
+     <div class="mini-step" id="mini1" onclick="toggleStep(0)"></div>
+     <div class="mini-step" id="mini2" onclick="toggleStep(1)"></div>
+     <div class="mini-step" id="mini3" onclick="toggleStep(2)"></div>
+     <div class="mini-step" id="mini4" onclick="toggleStep(3)"></div>
+     <div class="mini-step" id="mini5" onclick="toggleStep(4)"></div>
+     <div class="mini-step" id="mini6" onclick="toggleStep(5)"></div>
+     <div class="mini-step" id="mini7" onclick="toggleStep(6)"></div>
+     <div class="mini-step" id="mini8" onclick="toggleStep(7)"></div>
+     <div class="mini-step" id="mini9" onclick="toggleStep(8)"></div>
+   </div>
    <script>
+     let isPlaying = false;
+     let currentStep = 0;
+     let sequencerInterval;
+     let currentSound = null;
+     let currentButtonClass = "";
+     const stepState = Array(9).fill(null);
    function showVolumeValue(value) {
      document.getElementById('volume-value').textContent = value;
    }
+     function toggleStep(index) {
+       if (stepState[index] && stepState[index].sound === currentSound) {
+         stepState[index] = null;
+       } else {
+         stepState[index] = { sound: currentSound, btnClass: currentButtonClass };
+       }
+       updateMiniStep(index);
+     }
+
+     function updateMiniStep(index) {
+       const miniStep = document.getElementById(`mini${index + 1}`);
+       if (stepState[index]) {
+         miniStep.className = `mini-step ${stepState[index].btnClass}`;
+       } else {
+         miniStep.className = "mini-step";
+       }
+     }
+
+     function startSequencer() {
+       if (isPlaying) return;
+       isPlaying = true;
+       sequencerInterval = setInterval(() => {
+         const step = stepState[currentStep];
+         if (step) {
+           playSound(step.sound);
+         }
+         highlightMiniStep(currentStep);
+         currentStep = (currentStep + 1) % stepState.length;
+       }, 500);
+     }
+
+     function stopSequencer() {
+       clearInterval(sequencerInterval);
+       isPlaying = false;
+       clearHighlights();
+     }
+
+     function highlightMiniStep(index) {
+       document.querySelectorAll('.mini-step').forEach((step, i) => {
+         if (i === index) {
+           step.classList.add('active');
+         } else {
+           step.classList.remove('active');
+         }
+       });
+     }
+
+     function clearHighlights() {
+       document.querySelectorAll('.mini-step').forEach(step => {
+         step.classList.remove('active');
+       });
+     }
+
+
    </script>
 
  </body>
