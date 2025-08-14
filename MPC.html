@@ -43,6 +43,8 @@ document.addEventListener('DOMContentLoaded', function() {
        var audioIndex = parseInt(audioId.replace('audio', ''));
        if (!isNaN(audioIndex) && audioIndex >= 1 && audioIndex <= sounds.length) {
          sounds[audioIndex - 1].play();
+         // Set this as the current sound for recording
+         setCurrentSound(audioIndex, `btn${audioIndex}`);
        } else {
          console.error('Invalid audio id:', audioId);
        }
@@ -331,8 +333,10 @@ border: solid black 3px;
    </audio>
    </div>
    <br>
+   <p style="font-size: 12px; margin: 10px 0;">Click a drum pad to select it (yellow border), then click steps below to record</p>
    <button onclick="startSequencer()">Start</button>
    <button onclick="stopSequencer()">Stop</button>
+   <button onclick="clearSequence()">Clear All</button>
 
    <!-- Mini Sequencer Display -->
    <div class="mini-grid">
@@ -365,12 +369,26 @@ border: solid black 3px;
        updateMiniStep(index);
      }
 
+     function setCurrentSound(audioIndex, btnClass) {
+       currentSound = audioIndex;
+       currentButtonClass = btnClass;
+       // Visual feedback for selected sound
+       document.querySelectorAll('.btn').forEach(btn => btn.style.border = '2px solid black');
+       document.getElementById(`btn${audioIndex}`).style.border = '3px solid yellow';
+     }
+
      function updateMiniStep(index) {
        const miniStep = document.getElementById(`mini${index + 1}`);
        if (stepState[index]) {
          miniStep.className = `mini-step ${stepState[index].btnClass}`;
+         // Apply color based on button class
+         const btnId = stepState[index].btnClass;
+         const originalBtn = document.getElementById(btnId);
+         const computedStyle = window.getComputedStyle(originalBtn);
+         miniStep.style.backgroundColor = computedStyle.backgroundColor;
        } else {
          miniStep.className = "mini-step";
+         miniStep.style.backgroundColor = "gray";
        }
      }
 
@@ -407,6 +425,23 @@ border: solid black 3px;
        document.querySelectorAll('.mini-step').forEach(step => {
          step.classList.remove('active');
        });
+     }
+
+     function playSound(soundIndex) {
+       if (soundIndex >= 1 && soundIndex <= sounds.length) {
+         sounds[soundIndex - 1].play();
+       }
+     }
+
+     function clearSequence() {
+       stepState.fill(null);
+       for (let i = 0; i < 9; i++) {
+         updateMiniStep(i);
+       }
+       // Clear button selection
+       document.querySelectorAll('.btn').forEach(btn => btn.style.border = '2px solid black');
+       currentSound = null;
+       currentButtonClass = "";
      }
 
 
