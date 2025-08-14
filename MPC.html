@@ -221,52 +221,58 @@ border: solid black 3px;
       border: black solid 3px;
       color: white;
     }
-  .mini-grid {
-    display: grid;
-    grid-template-columns: repeat(9, 30px);
-    gap: 5px;
-    margin: 20px 0;
-  }
-  .mini-step {
-    height: 30px;
-    width: 30px;
-    background-color: gray;
-    border: 1px solid black;
-    transition: background-color 0.3s, border-color 0.3s;
-  }
-  .mini-step.active {
-    border: 1px solid yellow;
-  }
-   .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(9, 30px);
+  #sequencer-container {
+      margin: 15px 0;
+    }
+
+    .sequencer-row {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      gap: 10px;
+    }
+
+    .row-controls {
+      display: flex;
+      flex-direction: column;
       gap: 5px;
-      margin: 20px auto;
-      width: fit-content;
+    }
+
+    .add-row-btn, .remove-row-btn {
+      width: 25px;
+      height: 25px;
+      border: 1px solid #333;
+      background-color: #666;
+      color: white;
+      cursor: pointer;
+      border-radius: 3px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .add-row-btn:hover, .remove-row-btn:hover {
+      background-color: #777;
+    }
+
+    .mini-grid {
+      display: flex;
+      gap: 5px;
     }
 
     .mini-step {
-      height: 30px !important; /* Force height */
-      width: 30px !important;  /* Force width */
-      min-height: 30px;
-      min-width: 30px;
-      max-height: 30px;
-      max-width: 30px;
-      background-color: gray;
-      border: 1px solid black;
-      transition: border-color 0.3s;
-      box-sizing: border-box;
-      padding: 0;
-      margin: 0;
-    }
-
-    .mini-step[class*="btn"] {
-      height: 30px !important;
-      width: 30px !important;
+      width: 40px;
+      height: 40px;
+      background-color: #555;
+      border: 2px solid #333;
+      cursor: pointer;
+      border-radius: 4px;
     }
 
     .mini-step.active {
-      border: 2px solid yellow;
+      border-color: #ff0;
+      box-shadow: 0 0 10px #ff0;
     }
   </style>
 
@@ -289,45 +295,45 @@ border: solid black 3px;
    </div>
    <br>
    <div class="content">
-   <button class="btn" id="btn1" onclick="playFunction('audio1')">      </button>
+   <button class="btn" id="btn1" onclick="playFunction('audio1'); selectPad(1)">      </button>
    <audio id="audio1">
      <source src="https://audio.toxikmusic.com/audio/trap/btn1.wav" type="audio/wav">
    </audio>
-   <button class="btn" id="btn2" onclick="playFunction('audio2')">      </button>
+   <button class="btn" id="btn2" onclick="playFunction('audio2'); selectPad(2)">      </button>
    <audio id="audio2">
      <source src="https://audio.toxikmusic.com/audio/trap/btn2.wav" type="audio/wav">
    </audio>
-   <button class="btn" id="btn3" onclick="playFunction('audio3')">     </button>
+   <button class="btn" id="btn3" onclick="playFunction('audio3'); selectPad(3)">     </button>
    <audio id="audio3">
      <source src="https://audio.toxikmusic.com/audio/trap/btn3.wav" type="audio/wav">
    </audio>
    <br>
    <br>
    <br>
-   <button class="btn" id="btn4" onclick="playFunction('audio4')">       </button>
+   <button class="btn" id="btn4" onclick="playFunction('audio4'); selectPad(4)">       </button>
    <audio id="audio4">
      <source src="https://audio.toxikmusic.com/audio/trap/btn4.wav" type="audio/wav">
    </audio>
-   <button class="btn" id="btn5" onclick="playFunction('audio5')">    </button>
+   <button class="btn" id="btn5" onclick="playFunction('audio5'); selectPad(5)">    </button>
    <audio id="audio5">
      <source src="https://audio.toxikmusic.com/audio/trap/btn5.wav" type="audio/wav">
    </audio>
-   <button class="btn" id="btn6" onclick="playFunction('audio6')">   </button>
+   <button class="btn" id="btn6" onclick="playFunction('audio6'); selectPad(6)">   </button>
    <audio id="audio6">
      <source src="https://audio.toxikmusic.com/audio/trap/btn6.wav" type="audio/wav">
    </audio>
    <br>
    <br>
    <br>
-   <button class="btn" id="btn7" onclick="playFunction('audio7')">   </button>
+   <button class="btn" id="btn7" onclick="playFunction('audio7'); selectPad(7)">   </button>
    <audio id="audio7">
      <source src="https://audio.toxikmusic.com/audio/trap/btn7.wav" type="audio/wav">
    </audio>
-   <button class="btn" id="btn8" onclick="playFunction('audio8')">   </button>
+   <button class="btn" id="btn8" onclick="playFunction('audio8'); selectPad(8)">   </button>
    <audio id="audio8">
      <source src="https://audio.toxikmusic.com/audio/trap/btn8.wav" type="audio/wav">
    </audio>
-   <button class="btn" id="btn9" onclick="playFunction('audio9')">  </button>
+   <button class="btn" id="btn9" onclick="playFunction('audio9'); selectPad(9)">  </button>
    <audio id="audio9">
      <source src="https://audio.toxikmusic.com/audio/trap/btn9.wav" type="audio/wav">
    </audio>
@@ -347,17 +353,25 @@ border: solid black 3px;
    <button onclick="stopSequencer()">Stop</button>
    <button onclick="clearSequence()">Clear All</button>
 
-   <!-- Mini Sequencer Display -->
-   <div class="mini-grid">
-     <div class="mini-step" id="mini1" onclick="toggleStep(0)"></div>
-     <div class="mini-step" id="mini2" onclick="toggleStep(1)"></div>
-     <div class="mini-step" id="mini3" onclick="toggleStep(2)"></div>
-     <div class="mini-step" id="mini4" onclick="toggleStep(3)"></div>
-     <div class="mini-step" id="mini5" onclick="toggleStep(4)"></div>
-     <div class="mini-step" id="mini6" onclick="toggleStep(5)"></div>
-     <div class="mini-step" id="mini7" onclick="toggleStep(6)"></div>
-     <div class="mini-step" id="mini8" onclick="toggleStep(7)"></div>
-     <div class="mini-step" id="mini9" onclick="toggleStep(8)"></div>
+   <!-- Multi-Row Sequencer Display -->
+   <div id="sequencer-container">
+     <div class="sequencer-row" data-row="0">
+       <div class="row-controls">
+         <button class="add-row-btn" onclick="addSequencerRow()">+</button>
+         <button class="remove-row-btn" onclick="removeSequencerRow(0)" style="display: none;">×</button>
+       </div>
+       <div class="mini-grid">
+         <div class="mini-step" onclick="toggleStep(0, 0)"></div>
+         <div class="mini-step" onclick="toggleStep(0, 1)"></div>
+         <div class="mini-step" onclick="toggleStep(0, 2)"></div>
+         <div class="mini-step" onclick="toggleStep(0, 3)"></div>
+         <div class="mini-step" onclick="toggleStep(0, 4)"></div>
+         <div class="mini-step" onclick="toggleStep(0, 5)"></div>
+         <div class="mini-step" onclick="toggleStep(0, 6)"></div>
+         <div class="mini-step" onclick="toggleStep(0, 7)"></div>
+         <div class="mini-step" onclick="toggleStep(0, 8)"></div>
+       </div>
+     </div>
    </div>
    <script>
      let isPlaying = false;
@@ -366,7 +380,8 @@ border: solid black 3px;
      let currentSound = null;
      let currentButtonClass = "";
      let currentTempo = 120;
-     const stepState = Array(9).fill(null);
+     let sequencerRows = 1;
+     const stepStates = [Array(9).fill(null)];
    function showVolumeValue(value) {
      document.getElementById('volume-value').textContent = value;
    }
@@ -404,50 +419,119 @@ border: solid black 3px;
        startSequencer();
      }
    }
-     function toggleStep(index) {
-       if (stepState[index] && stepState[index].sound === currentSound) {
-         stepState[index] = null;
-       } else {
-         stepState[index] = { sound: currentSound, btnClass: currentButtonClass };
-       }
-       updateMiniStep(index);
+     function addSequencerRow() {
+       sequencerRows++;
+       stepStates.push(Array(9).fill(null));
+       
+       const container = document.getElementById('sequencer-container');
+       const newRow = document.createElement('div');
+       newRow.className = 'sequencer-row';
+       newRow.setAttribute('data-row', sequencerRows - 1);
+       
+       newRow.innerHTML = `
+         <div class="row-controls">
+           <button class="add-row-btn" onclick="addSequencerRow()">+</button>
+           <button class="remove-row-btn" onclick="removeSequencerRow(${sequencerRows - 1})">×</button>
+         </div>
+         <div class="mini-grid">
+           ${Array(9).fill(0).map((_, i) => 
+             `<div class="mini-step" onclick="toggleStep(${sequencerRows - 1}, ${i})"></div>`
+           ).join('')}
+         </div>
+       `;
+       
+       container.appendChild(newRow);
+       
+       // Hide + button on previous rows, show × button
+       document.querySelectorAll('.sequencer-row').forEach((row, index) => {
+         const addBtn = row.querySelector('.add-row-btn');
+         const removeBtn = row.querySelector('.remove-row-btn');
+         if (index < sequencerRows - 1) {
+           addBtn.style.display = 'none';
+           if (sequencerRows > 1) removeBtn.style.display = 'block';
+         }
+       });
      }
 
-     function setCurrentSound(audioIndex, btnClass) {
-       currentSound = audioIndex;
-       currentButtonClass = btnClass;
-       // Visual feedback for selected sound
+     function removeSequencerRow(rowIndex) {
+       if (sequencerRows <= 1) return;
+       
+       const container = document.getElementById('sequencer-container');
+       const rowToRemove = container.querySelector(`[data-row="${rowIndex}"]`);
+       if (rowToRemove) {
+         rowToRemove.remove();
+         stepStates.splice(rowIndex, 1);
+         sequencerRows--;
+         
+         // Update row indices and event handlers
+         const rows = container.querySelectorAll('.sequencer-row');
+         rows.forEach((row, index) => {
+           row.setAttribute('data-row', index);
+           const removeBtn = row.querySelector('.remove-row-btn');
+           removeBtn.setAttribute('onclick', `removeSequencerRow(${index})`);
+           
+           const steps = row.querySelectorAll('.mini-step');
+           steps.forEach((step, stepIndex) => {
+             step.setAttribute('onclick', `toggleStep(${index}, ${stepIndex})`);
+           });
+         });
+         
+         // Show + button on last row
+         if (rows.length > 0) {
+           const lastRow = rows[rows.length - 1];
+           lastRow.querySelector('.add-row-btn').style.display = 'block';
+           if (sequencerRows === 1) {
+             lastRow.querySelector('.remove-row-btn').style.display = 'none';
+           }
+         }
+       }
+     }
+
+     function toggleStep(rowIndex, stepIndex) {
+       if (stepStates[rowIndex][stepIndex] && stepStates[rowIndex][stepIndex].sound === currentSound) {
+         stepStates[rowIndex][stepIndex] = null;
+       } else {
+         if (currentSound) {
+           stepStates[rowIndex][stepIndex] = { sound: currentSound, buttonClass: currentButtonClass };
+         }
+       }
+       updateMiniStep(rowIndex, stepIndex);
+     }
+
+     function updateMiniStep(rowIndex, stepIndex) {
+       const row = document.querySelector(`[data-row="${rowIndex}"]`);
+       const miniStep = row.querySelectorAll('.mini-step')[stepIndex];
+       if (stepStates[rowIndex][stepIndex]) {
+         miniStep.style.backgroundColor = stepStates[rowIndex][stepIndex].buttonClass;
+       } else {
+         miniStep.style.backgroundColor = '#555';
+       }
+     }
+
+     function selectPad(soundIndex) {
+       currentSound = soundIndex;
+       const button = document.getElementById(`btn${soundIndex}`);
+       const computedStyle = window.getComputedStyle(button);
+       currentButtonClass = computedStyle.backgroundColor;
+       
        document.querySelectorAll('.btn').forEach(btn => btn.style.border = '2px solid black');
-       document.getElementById(`btn${audioIndex}`).style.border = '3px solid yellow';
-     }
-
-     function updateMiniStep(index) {
-       const miniStep = document.getElementById(`mini${index + 1}`);
-       if (stepState[index]) {
-         miniStep.className = `mini-step ${stepState[index].btnClass}`;
-         // Apply color based on button class
-         const btnId = stepState[index].btnClass;
-         const originalBtn = document.getElementById(btnId);
-         const computedStyle = window.getComputedStyle(originalBtn);
-         miniStep.style.backgroundColor = computedStyle.backgroundColor;
-       } else {
-         miniStep.className = "mini-step";
-         miniStep.style.backgroundColor = "gray";
-       }
+       button.style.border = '3px solid yellow';
      }
 
      function startSequencer() {
        if (isPlaying) return;
        isPlaying = true;
-       // Calculate interval based on BPM (16th notes)
        const intervalMs = (60 / currentTempo) * 1000 / 4;
        sequencerInterval = setInterval(() => {
-         const step = stepState[currentStep];
-         if (step) {
-           playSound(step.sound);
-         }
+         // Play all active steps across all rows
+         stepStates.forEach((rowState, rowIndex) => {
+           const step = rowState[currentStep];
+           if (step) {
+             playSound(step.sound);
+           }
+         });
          highlightMiniStep(currentStep);
-         currentStep = (currentStep + 1) % stepState.length;
+         currentStep = (currentStep + 1) % 9;
        }, intervalMs);
      }
 
@@ -457,9 +541,11 @@ border: solid black 3px;
        clearHighlights();
      }
 
-     function highlightMiniStep(index) {
-       document.querySelectorAll('.mini-step').forEach((step, i) => {
-         if (i === index) {
+     function highlightMiniStep(stepIndex) {
+       document.querySelectorAll('.mini-step').forEach((step, globalIndex) => {
+         const rowIndex = Math.floor(globalIndex / 9);
+         const localStepIndex = globalIndex % 9;
+         if (localStepIndex === stepIndex) {
            step.classList.add('active');
          } else {
            step.classList.remove('active');
@@ -480,11 +566,12 @@ border: solid black 3px;
      }
 
      function clearSequence() {
-       stepState.fill(null);
-       for (let i = 0; i < 9; i++) {
-         updateMiniStep(i);
-       }
-       // Clear button selection
+       stepStates.forEach((rowState, rowIndex) => {
+         rowState.fill(null);
+         for (let i = 0; i < 9; i++) {
+           updateMiniStep(rowIndex, i);
+         }
+       });
        document.querySelectorAll('.btn').forEach(btn => btn.style.border = '2px solid black');
        currentSound = null;
        currentButtonClass = "";
