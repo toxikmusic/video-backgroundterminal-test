@@ -334,6 +334,15 @@ border: solid black 3px;
    </div>
    <br>
    <p style="font-size: 12px; margin: 10px 0;">Click a drum pad to select it (yellow border), then click steps below to record</p>
+   
+   <!-- Tempo Control -->
+   <div class="tempo-control" style="margin: 15px 0;">
+     <label for="tempo-slider">Tempo (BPM): </label>
+     <input type="range" id="tempo-slider" min="60" max="200" value="120" step="1" style="width: 150px;">
+     <input type="number" id="tempo-input" min="60" max="200" value="120" style="width: 50px; margin-left: 10px;">
+     <span id="tempo-display">120</span>
+   </div>
+   
    <button onclick="startSequencer()">Start</button>
    <button onclick="stopSequencer()">Stop</button>
    <button onclick="clearSequence()">Clear All</button>
@@ -356,9 +365,44 @@ border: solid black 3px;
      let sequencerInterval;
      let currentSound = null;
      let currentButtonClass = "";
+     let currentTempo = 120;
      const stepState = Array(9).fill(null);
    function showVolumeValue(value) {
      document.getElementById('volume-value').textContent = value;
+   }
+
+   // Tempo control functions
+   document.addEventListener('DOMContentLoaded', function() {
+     const tempoSlider = document.getElementById('tempo-slider');
+     const tempoInput = document.getElementById('tempo-input');
+     const tempoDisplay = document.getElementById('tempo-display');
+
+     // Sync slider and input
+     tempoSlider.addEventListener('input', function() {
+       const tempo = parseInt(this.value);
+       tempoInput.value = tempo;
+       tempoDisplay.textContent = tempo;
+       updateTempo(tempo);
+     });
+
+     tempoInput.addEventListener('input', function() {
+       let tempo = parseInt(this.value);
+       if (tempo < 60) tempo = 60;
+       if (tempo > 200) tempo = 200;
+       this.value = tempo;
+       tempoSlider.value = tempo;
+       tempoDisplay.textContent = tempo;
+       updateTempo(tempo);
+     });
+   });
+
+   function updateTempo(bpm) {
+     currentTempo = bpm;
+     // If sequencer is playing, restart with new tempo
+     if (isPlaying) {
+       stopSequencer();
+       startSequencer();
+     }
    }
      function toggleStep(index) {
        if (stepState[index] && stepState[index].sound === currentSound) {
@@ -395,6 +439,8 @@ border: solid black 3px;
      function startSequencer() {
        if (isPlaying) return;
        isPlaying = true;
+       // Calculate interval based on BPM (16th notes)
+       const intervalMs = (60 / currentTempo) * 1000 / 4;
        sequencerInterval = setInterval(() => {
          const step = stepState[currentStep];
          if (step) {
@@ -402,7 +448,7 @@ border: solid black 3px;
          }
          highlightMiniStep(currentStep);
          currentStep = (currentStep + 1) % stepState.length;
-       }, 500);
+       }, intervalMs);
      }
 
      function stopSequencer() {
